@@ -13,6 +13,19 @@ if ! php -r 'exit(PHP_VERSION_ID >= 80400 ? 0 : 1);'; then
   echo "Mettez-le à jour avec : brew upgrade php"; read -r; exit 1
 fi
 
-echo "Atelier HPV → http://localhost:$PORT/atelier/   (Ctrl+C pour arrêter)"
-( sleep 1; open "http://localhost:$PORT/atelier/" 2>/dev/null ) &
-exec php -S "localhost:$PORT" atelier/router.php
+HOST=127.0.0.1
+URL="http://$HOST:$PORT/atelier/"
+if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
+  echo "Le port $PORT est déjà utilisé (l'Atelier tourne peut-être déjà) : $URL"
+  echo "Sinon, relancez avec un autre port :  PORT=8585 ./atelier.command"
+  open "$URL" 2>/dev/null; exit 0
+fi
+
+echo "Atelier HPV → $URL   (laissez cette fenêtre ouverte · Ctrl+C pour arrêter)"
+# On ouvre le navigateur seulement quand le serveur répond vraiment.
+( for _ in $(seq 1 40); do
+    curl -s -o /dev/null "$URL" && { open "$URL"; exit 0; }
+    sleep 0.25
+  done
+  echo "Le serveur ne répond pas : voir le message d'erreur ci-dessus." ) &
+exec php -S "$HOST:$PORT" atelier/router.php

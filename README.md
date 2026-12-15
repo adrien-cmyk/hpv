@@ -24,7 +24,7 @@ it rewrites `index.html` in place, then you commit and push, and GitHub Pages pu
 It is excluded from the published site by `_config.yml`.
 
 1. Install PHP 8.4 or newer once: `brew install php`
-2. Double-click `atelier.command` (or run `./atelier.command`). It opens http://localhost:8484/atelier/
+2. Double-click `atelier.command` (or run `./atelier.command`). It opens http://127.0.0.1:8484/atelier/ once the server answers
 3. First launch: choose a password (10+ characters). It is stored hashed in `data/` (git-ignored).
 4. Click a text, an image or a link to edit it, then **Enregistrer**. **Blocs** moves, duplicates or deletes
    sections; **Versions** restores an earlier state; **Photos** uploads images into `assets/media/`.
