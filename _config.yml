@@ -1,0 +1,8 @@
+# GitHub Pages publie le site tel quel (les pages HTML n'ont pas de front matter,
+# Jekyll les copie sans les transformer). On exclut seulement l'outil d'édition
+# local, qui ne doit pas être publié.
+exclude:
+  - atelier
+  - atelier.command
+  - data
+  - README.md

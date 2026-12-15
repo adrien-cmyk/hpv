@@ -1,0 +1,8 @@
+# Atelier — jamais indexé, jamais mis en cache.
+# (Aucune directive d'accès ici : l'auth du vhost — voile staging — s'applique
+#  intégralement, et l'Atelier ajoute par-dessus son propre login PHP.)
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set Cache-Control "no-store"
+</IfModule>
+Options -Indexes
