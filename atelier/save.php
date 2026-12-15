@@ -21,8 +21,8 @@ $vids  = is_array($in['vids']  ?? null) ? $in['vids']  : [];
 if ($edits === [] && $imgs === [] && $links === [] && $vids === []) { json_out(['ok'=>false,'error'=>'aucune modification'], 400); }
 if (count($edits) + count($imgs) + count($links) + count($vids) > 300) { json_out(['ok'=>false,'error'=>'trop de modifications'], 400); }
 
-const MEDIA_SRC_RE   = '#^/(media|wp-content|assets)/[^"\'<>\s]+\.(jpe?g|png|webp)$#i';
-const VIDEO_SRC_RE   = '#^/(media|wp-content|assets)/[^"\'<>\s]+\.mp4$#i';
+const MEDIA_SRC_RE   = '#^(/|(\.\./)*)(media|wp-content|assets)/[^"\'<>\s]+\.(jpe?g|png|webp)$#i';
+const VIDEO_SRC_RE   = '#^(/|(\.\./)*)(media|wp-content|assets)/[^"\'<>\s]+\.mp4$#i';
 
 $file = resolve_page($page);
 if ($file === null) { json_out(['ok'=>false,'error'=>'page inconnue'], 404); }

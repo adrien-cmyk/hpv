@@ -93,6 +93,8 @@ border-radius:16px 16px 0 0;padding:18px;overflow:auto}
 <script id="atelier-js">
 (function(){
 const PAGE={$pagej}, CSRF="{$csrf}";
+// Pages in sub-folders (/rs01/…) reach the shared assets/ folder through ../
+const REL='../'.repeat(PAGE.split('/').filter(Boolean).length);
 const dTxt=new Map(), dImg=new Map(), dLnk=new Map(), dVid=new Map(), orig=new Map();
 const bar=document.getElementById('atelier-status'),
       save=document.getElementById('atelier-save'),
@@ -133,8 +135,8 @@ async function openImgPicker(img,mode){   // mode: 'main' | 'mobile'
     mode=mode||'main';
     const j=await mediaList();
     const items=j.media.filter(m=>m.type!=='video').map(m=>{
-      const th=j.base+'/'+(m.variants.find(v=>v.includes('-480w'))||m.path);
-      const full=m.variants.find(v=>v.includes('-1600w'))?j.base+'/'+m.variants.find(v=>v.includes('-1600w')):j.base+'/'+m.path;
+      const th=(REL+j.base)+'/'+(m.variants.find(v=>v.includes('-480w'))||m.path);
+      const full=m.variants.find(v=>v.includes('-1600w'))?(REL+j.base)+'/'+m.variants.find(v=>v.includes('-1600w')):(REL+j.base)+'/'+m.path;
       return '<img src="'+th+'" data-src="'+full+'" data-alt="'+esc(m.alt)+'" title="'+esc(m.alt)+'">';
     }).join('');
     const title=mode==='mobile'?'Variante mobile (portrait) de cette image':'Remplacer cette image';
@@ -177,10 +179,10 @@ async function openVidPicker(vid){
       const list=j.media.filter(x=>wantVideo?x.type==='video':x.type!=='video');
       if(!list.length){toast(wantVideo?'Aucune vidéo dans la bibliothèque — ajoutez un MP4 via Photos':'Aucune image dans la bibliothèque');return;}
       const items=list.map(x=>{
-        const url=j.base+'/'+x.path;
+        const url=(REL+j.base)+'/'+x.path;
         const th=wantVideo
           ?'<video preload="metadata" muted src="'+url+'" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#142a24" data-pick="'+url+'"></video>'
-          :'<img src="'+j.base+'/'+(x.variants.find(v=>v.includes('-480w'))||x.path)+'" data-pick="'+(x.variants.find(v=>v.includes('-1600w'))?j.base+'/'+x.variants.find(v=>v.includes('-1600w')):url)+'" title="'+esc(x.alt)+'">';
+          :'<img src="'+(REL+j.base)+'/'+(x.variants.find(v=>v.includes('-480w'))||x.path)+'" data-pick="'+(x.variants.find(v=>v.includes('-1600w'))?(REL+j.base)+'/'+x.variants.find(v=>v.includes('-1600w')):url)+'" title="'+esc(x.alt)+'">';
         return th;
       }).join('');
       const m2=sheet('<h3>'+b.textContent.trim().split('  ')[0]+'</h3><div class="grid">'+items+'</div><div class="acts"><button class="alt2">Annuler</button></div>');

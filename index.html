@@ -1,366 +1,41 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hôtel de la Poste Verbier · Second-home status</title>
-<meta name="claude:search" content="Sales website for four luxury apartments with second-home status in a Verbier residence. Visitors pick one of four apartments from a four-column photo hero, then see its floor plan with key areas, a gallery of interior renders and an enquiry form. Dark brown marble background with cream lettering, in the manner of a property sales brochure.">
+<title>Hôtel de la Poste Verbier · Residences for sale</title>
+<meta name="description" content="One address, two ways to call Verbier home: four apartments with second-home status and ten apartments with hotel services at the Hôtel de la Poste, Verbier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&amp;display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--stone:#3a2b25;--deep:#2a1f1a;--cream:#efe6d2;--sand:#c9bba2;--line:rgba(239,230,210,.38);--copper:#b07a5c;--gap:14px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--stone) url(assets/img/marble-tile.jpg) top center/max(100%,1000px) auto repeat-y;color:var(--cream);font:300 17px/1.6 Jost,"Brandon Grotesque",Futura,"Century Gothic",sans-serif;overflow-x:clip}
-a{color:inherit}
-img{display:block;max-width:100%}
-h1,h2,h3{font-weight:200;line-height:1.05;margin:0}
-.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-.caps{text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:400}
-
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(42,31,26,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.mark{text-decoration:none;text-align:center;line-height:1.1}
-.mark b{display:block;font-weight:300;letter-spacing:.12em;font-size:15px}
-.mark small{font-size:10px;letter-spacing:.3em;color:var(--sand)}
-nav{display:flex;gap:clamp(10px,2.4vw,28px);align-items:center}
-nav a{text-decoration:none;font-size:13px;letter-spacing:.08em;padding:10px 0;color:var(--sand)}
-nav a:hover,nav a:focus-visible{color:var(--cream)}
-nav a.cta{color:var(--cream);border:1px solid var(--line);padding:9px 16px}
-@media(max-width:640px){nav a:not(.cta){display:none}}
-
-/* intervalle: two aligned strokes with a gap */
-.cesure{display:flex;align-items:center;gap:18px;margin:0}
-.cesure::before,.cesure::after{content:"";height:1px;background:var(--line);flex:1}
-.cesure::before{flex:0 0 clamp(40px,12vw,160px)}
-.cesure.left::before{display:none}
-.cesure span{flex:none}
-
-/* hero */
-.hero{padding-top:clamp(20px,4vh,40px)}
-.hero-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;margin-bottom:clamp(18px,3vh,32px)}
-.hero-head h1{font-size:clamp(34px,5vw,64px)}
-.hero-head p{margin:0;max-width:30ch;color:var(--sand);text-align:right}
-@media(max-width:760px){.hero-head{grid-template-columns:1fr}.hero-head p{text-align:left}}
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);height:min(72vh,760px)}
-.col{position:relative;overflow:hidden;text-decoration:none;display:block;background:var(--deep)}
-.col img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
-.col:hover img,.col:focus-visible img{transform:scale(1.04)}
-.col::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,22,18,.85),rgba(30,22,18,0) 55%)}
-.col .lbl{position:absolute;left:0;right:0;bottom:0;padding:clamp(14px,2vw,26px);z-index:1}
-.col h2{font-size:clamp(30px,3.4vw,48px);font-weight:300}
-.col .rooms{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sand)}
-.col .go{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.col.res img{filter:grayscale(.75) brightness(.62)}
-.tag{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--cream)}
-.col .tag{position:absolute;top:clamp(14px,2vw,22px);left:clamp(14px,2vw,26px);z-index:1;background:rgba(42,31,26,.6)}
-.col.avail .tag{border-color:var(--copper);color:var(--cream);background:var(--copper)}
-@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));height:auto}.col{aspect-ratio:3/4}}
-@media(max-width:560px){.cols{grid-template-columns:1fr}.col{aspect-ratio:4/3}}
-.arrow{width:22px;height:12px;flex:none}
-.hero-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0 0;color:var(--sand);font-size:14px}
-
-/* intro */
-.intro{padding-top:clamp(70px,10vw,130px);padding-bottom:clamp(40px,6vw,80px)}
-.intro .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center}
-.intro h2{font-size:clamp(32px,4vw,52px)}
-.intro p{color:var(--sand);max-width:52ch}
-.intro img{width:100%;aspect-ratio:3/2;object-fit:cover}
-@media(max-width:820px){.intro .grid{grid-template-columns:1fr}}
-
-/* apartment */
-.apt{padding:clamp(60px,8vw,110px) 0 0}
-.apt>.wrap>.cesure{margin-bottom:clamp(28px,4vw,48px);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
-.sheet{display:grid;grid-template-columns:minmax(260px,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:start}
-@media(max-width:900px){.sheet{grid-template-columns:1fr}}
-.sheet h2{font-size:clamp(56px,7vw,92px);font-weight:400;letter-spacing:.01em}
-.sheet .sub{font-size:clamp(20px,2.2vw,28px);text-transform:uppercase;letter-spacing:.04em;margin:4px 0 22px}
-.facts{border-top:1px solid var(--cream);border-bottom:1px solid var(--cream);padding:12px 0;margin:0 0 18px}
-.facts div{display:flex;justify-content:space-between;gap:12px;text-transform:uppercase;font-size:15px;letter-spacing:.04em}
-.facts div.w{font-weight:500;margin-top:8px}
-.facts dd{margin:0;white-space:nowrap}
-.price{text-transform:uppercase;letter-spacing:.08em;font-weight:500;font-size:15px;margin:0 0 26px}
-.thumbs{display:grid;gap:12px}
-.thumbs figure{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:14px;align-items:end}
-.thumbs img{background:#fff;width:100%}
-.thumbs figcaption{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;line-height:1.35}
-.planbox{position:relative}
-.planbox img{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
-.levels{display:flex;gap:8px;margin-bottom:14px}
-.levels button{font:inherit;font-size:13px;letter-spacing:.1em;text-transform:uppercase;background:none;color:var(--sand);border:1px solid var(--line);padding:10px 16px;min-height:44px;cursor:pointer}
-.levels button[aria-pressed=true]{color:var(--stone);background:var(--cream);border-color:var(--cream)}
-.planmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sand)}
-.scale{display:flex;align-items:center;gap:10px}
-.scale i{display:block;width:90px;height:6px;border:1px solid var(--cream);border-top:0}
-
-/* gallery */
-.gal{margin-top:clamp(50px,7vw,90px)}
-.strip{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 clamp(16px,4vw,48px)}
-.strip::-webkit-scrollbar{display:none}
-.strip figure{flex:0 0 min(1100px,88vw);margin:0;scroll-snap-align:center}
-.strip img{width:100%;aspect-ratio:1359/877;object-fit:cover}
-.galnav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--sand);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.galnav button{background:none;border:1px solid var(--line);color:var(--cream);width:48px;height:44px;cursor:pointer;display:inline-grid;place-items:center}
-.galnav button:hover,.galnav button:focus-visible{border-color:var(--cream)}
-
-/* enquiry */
-.enq{margin-top:clamp(50px,7vw,90px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);padding-bottom:clamp(40px,5vw,60px)}
-@media(max-width:900px){.enq{grid-template-columns:1fr}}
-.enq h3{font-size:clamp(30px,3.4vw,44px)}
-.enq p{color:var(--sand)}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
-@media(max-width:600px){form{grid-template-columns:1fr}}
-label{display:grid;gap:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sand)}
-label.full{grid-column:1/-1}
-input,select,textarea{font:inherit;font-size:16px;color:var(--cream);background:rgba(42,31,26,.55);border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:44px;border-radius:0}
-select option{background:var(--deep)}
-input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--cream)}
-input[readonly]{color:var(--cream);font-weight:400;background:none}
-textarea{min-height:110px;resize:vertical}
-.send{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
-.send small{color:var(--sand);font-size:13px;max-width:44ch}
-.btn{font:inherit;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;background:var(--cream);color:var(--stone);border:0;padding:14px 26px;min-height:48px;cursor:pointer;display:inline-flex;gap:14px;align-items:center}
-.btn:hover,.btn:focus-visible{background:#fff}
-:focus-visible{outline:1px solid var(--cream);outline-offset:3px}
-.err{grid-column:1/-1;margin:0;color:var(--cream);font-size:15px}
-form{position:relative}
-.ok{grid-column:1/-1;border:1px solid var(--line);padding:22px;font-size:19px}
-
-footer{margin-top:clamp(60px,8vw,110px);background:rgba(30,22,18,.6);padding:clamp(40px,6vw,70px) 0}
-footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-footer p{margin:0;color:var(--sand);font-size:15px}
-footer h3{font-size:30px;margin-bottom:12px}
-@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
-.note{font-size:13px;color:var(--sand);opacity:.8;text-align:center;padding:16px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <header><div class="wrap">
-  <a class="mark" href="#top"><b>HÔTEL DE LA POSTE</b><small>VERBIER</small></a>
-  <nav id="nav"><a href="#rs01">RS01</a><a href="#rs02">RS02</a><a href="#rs03">RS03</a><a href="#rs04">RS04</a><a class="cta" href="#contact">Private enquiry</a></nav>
+  <a class="mark" href="./"><b>HÔTEL DE LA POSTE</b><small>VERBIER</small></a>
+  <nav id="nav"><a href="residences/">Residences</a><a class="cta" href="#contact">Contact us</a><!-- About the hotel: hidden for now --><!-- <a href="#">About the hotel</a> --></nav>
 </div></header>
 
-<main id="top">
-<section class="hero wrap">
-  <div class="hero-head">
-    <h1>Four apartments with<br>second-home status.</h1>
-    <p>A rare opportunity to own your home in the heart of Verbier, steps from the Médran lifts.</p>
-  </div>
-  <div class="cols" id="cols">
- <a class="col avail" href="#rs01">
-  <img src="assets/img/rs01-1.jpg" alt="Interior of apartment RS01" style="object-position:40% 50%">
-  
-  <div class="lbl"><h2>RS01</h2><div class="rooms">8,5 rooms duplex · 362.51 m²</div>
-   <div class="go"><span>Discover</span><svg class="arrow" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 6h9M13 6h8M16 1l5 5-5 5"></path></svg></div></div>
- </a>
- <a class="col avail" href="#rs02">
-  <img src="assets/img/rs02-1.jpg" alt="Interior of apartment RS02" style="object-position:30% 50%">
-  
-  <div class="lbl"><h2>RS02</h2><div class="rooms">4,5 rooms · 183.27 m²</div>
-   <div class="go"><span>Discover</span><svg class="arrow" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 6h9M13 6h8M16 1l5 5-5 5"></path></svg></div></div>
- </a>
- <a class="col avail" href="#rs03">
-  <img src="assets/img/rs03-1.jpg" alt="Interior of apartment RS03" style="object-position:55% 50%">
-  
-  <div class="lbl"><h2>RS03</h2><div class="rooms">6,5 rooms · 342.33 m²</div>
-   <div class="go"><span>Discover</span><svg class="arrow" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 6h9M13 6h8M16 1l5 5-5 5"></path></svg></div></div>
- </a>
- <a class="col avail" href="#rs04">
-  <img src="assets/img/rs04-1.jpg" alt="Interior of apartment RS04" style="object-position:50% 50%">
-  
-  <div class="lbl"><h2>RS04</h2><div class="rooms">6,5 rooms · 359.07 m²</div>
-   <div class="go"><span>Discover</span><svg class="arrow" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 6h9M13 6h8M16 1l5 5-5 5"></path></svg></div></div>
- </a>
-  </div>
-  <div class="hero-foot"><span>Rue de Médran 12, 1936 Verbier</span><span>Luxury apartments · Second-home status</span></div>
-</section>
-
-<section class="intro wrap">
-  <div class="grid">
-    <div>
-      <p class="cesure left caps"><span>In the centre of Verbier</span></p>
-      <h2 style="margin-top:22px">Everything on your doorstep.</h2>
-      <p>Just steps from the Médran lifts, boutiques and restaurants, the Hôtel de la Poste enjoys a prime location. A central address to experience the very best of Verbier, in summer and winter alike.</p>
+<main id="top" class="home">
+  <section class="home-l">
+    <h1>One address.<br>Two ways to call<br>Verbier home.<em>For sale</em></h1>
+    <div class="offer">
+      <p style="margin:0">The Hôtel de la Poste offers:</p>
+      <ul><li>4 apartments with second-home status.</li><li>10 apartments with hotel services.</li></ul>
     </div>
-    <img src="assets/img/site-winter.jpg" alt="The Hôtel de la Poste buildings in winter, with Verbier and the ski slopes behind" loading="lazy">
-  </div>
-</section>
-
-<!-- Les quatre appartements : une section par appartement (déplaçable / duplicable dans l'Atelier). -->
-<section class="apt" id="rs01"><div class="wrap">
-  <p class="cesure"><span>RS01 · Building B</span></p>
-  <div class="sheet">
-    <div>
-      <h2>RS01</h2>
-      <div class="sub">8,5 rooms duplex</div>
-      <dl class="facts">
-        <div><dt>Gross floor area</dt><dd>302.43 m²</dd></div>
-        <div><dt>Balcony area</dt><dd>120.16 m²</dd></div>
-        <div class="w"><dt>Weighted floor area</dt><dd>362.51 m²</dd></div>
-      </dl>
-      <p class="price">Price on request</p>
-      <div class="thumbs"><figure><img src="assets/img/rs01-facade1.jpg" alt="" loading="lazy"><figcaption>Facade est<br>Building B</figcaption></figure><figure><img src="assets/img/rs01-key.jpg" alt="" loading="lazy"><figcaption>Level +2<br>Floor plan<br>Building B</figcaption></figure></div>
+    <p class="own">Own your home in the heart of Verbier within an exceptional luxury development.</p>
+  </section>
+  <section class="home-r" aria-label="Choose a residence type">
+    <a class="card" href="residences/">
+      <img src="assets/img/rs01-1.jpg" alt="Living room of a second-home apartment">
+      <span class="big">RS</span>
+      <span class="cart"><span>Luxury apartments<b>Second-home status</b></span><svg class="arrow" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 6h9M13 6h8M16 1l5 5-5 5"></path></svg></span>
+    </a>
+    <div class="card soon">
+      <img src="assets/img/site-facade.jpg" alt="Facade of the Hôtel de la Poste">
+      <span class="ribbon">Coming soon</span>
+      <span class="big">HO</span>
+      <span class="cart"><span>Luxury apartments<b>Serviced residences</b></span></span>
     </div>
-    <div class="planbox">
-      <div class="levels" role="group" aria-label="Floor"><button type="button" data-apt="rs01" data-plan="rs01" aria-pressed="true" data-caption="Level +2 · Floor plan · Building B">Level +2</button><button type="button" data-apt="rs01" data-plan="rs01b" aria-pressed="false" data-caption="Level +3 · Floor plan · Building B">Level +3</button></div>
-      <img id="plan-rs01" src="assets/img/rs01-plan.webp" alt="Floor plan of RS01, Level +2" loading="lazy">
-      <div class="planmeta"><span id="lvl-rs01">Level +2 · Floor plan · Building B</span><span class="scale">0 — 5 m <i></i></span></div>
-    </div>
-  </div>
-</div>
-<div class="gal">
-  <div class="strip" id="strip-rs01"><figure><img src="assets/img/rs01-1.jpg" alt="RS01, render 1" loading="lazy"></figure><figure><img src="assets/img/rs01-2.jpg" alt="RS01, render 2" loading="lazy"></figure><figure><img src="assets/img/site-sunset.jpg" alt="RS01, render 3" loading="lazy"></figure></div>
-  <div class="wrap galnav"><span>RS01 · 3 images</span><span><button type="button" data-s="rs01" data-d="-1" aria-label="Previous image">‹</button> <button type="button" data-s="rs01" data-d="1" aria-label="Next image">›</button></span></div>
-</div>
-<div class="wrap enq">
-  <div>
-    <p class="cesure left caps"><span>Private enquiry</span></p>
-    <h3 style="margin-top:20px">I'm interested in RS01.</h3>
-    <p>Tell us how to reach you. A member of the sales team will contact you personally.</p>
-  </div>
-  <form data-apt="RS01" novalidate="">
-    <label class="full">Your residence<input name="residence" value="RS01 · 8,5 rooms duplex" readonly=""></label>
-    <label>Full name<input name="name" autocomplete="name" required=""></label>
-    <label>Email<input name="email" type="email" autocomplete="email" required=""></label>
-    <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-    <label>Purchase timeframe<select name="when"><option>Within 6 months</option><option>Within a year</option><option>Just exploring</option></select></label>
-    <label class="full">Message<textarea name="message"></textarea></label>
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <div class="send"><small>Your details are used only to answer this enquiry.</small><button class="btn" type="submit">I'm interested <svg class="arrow" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 6h9M13 6h8M16 1l5 5-5 5"></path></svg></button></div>
-  </form>
-</div>
-</section>
-<section class="apt" id="rs02"><div class="wrap">
-  <p class="cesure"><span>RS02 · Building B</span></p>
-  <div class="sheet">
-    <div>
-      <h2>RS02</h2>
-      <div class="sub">4,5 rooms</div>
-      <dl class="facts">
-        <div><dt>Gross floor area</dt><dd>153.92 m²</dd></div>
-        <div><dt>Balcony area</dt><dd>58.70 m²</dd></div>
-        <div class="w"><dt>Weighted floor area</dt><dd>183.27 m²</dd></div>
-      </dl>
-      <p class="price">Price on request</p>
-      <div class="thumbs"><figure><img src="assets/img/rs02-facade1.jpg" alt="" loading="lazy"><figcaption>Facade sud<br>Building B</figcaption></figure><figure><img src="assets/img/rs02-facade2.jpg" alt="" loading="lazy"><figcaption>Facade est<br>Building B</figcaption></figure><figure><img src="assets/img/rs02-key.jpg" alt="" loading="lazy"><figcaption>Level +3<br>Floor plan<br>Building B</figcaption></figure></div>
-    </div>
-    <div class="planbox">
-      
-      <img id="plan-rs02" src="assets/img/rs02-plan.webp" alt="Floor plan of RS02, Level +3" loading="lazy">
-      <div class="planmeta"><span id="lvl-rs02">Level +3 · Floor plan · Building B</span><span class="scale">0 — 5 m <i></i></span></div>
-    </div>
-  </div>
-</div>
-<div class="gal">
-  <div class="strip" id="strip-rs02"><figure><img src="assets/img/rs02-1.jpg" alt="RS02, render 1" loading="lazy"></figure><figure><img src="assets/img/rs02-2.jpg" alt="RS02, render 2" loading="lazy"></figure></div>
-  <div class="wrap galnav"><span>RS02 · 2 images</span><span><button type="button" data-s="rs02" data-d="-1" aria-label="Previous image">‹</button> <button type="button" data-s="rs02" data-d="1" aria-label="Next image">›</button></span></div>
-</div>
-<div class="wrap enq">
-  <div>
-    <p class="cesure left caps"><span>Private enquiry</span></p>
-    <h3 style="margin-top:20px">I'm interested in RS02.</h3>
-    <p>Tell us how to reach you. A member of the sales team will contact you personally.</p>
-  </div>
-  <form data-apt="RS02" novalidate="">
-    <label class="full">Your residence<input name="residence" value="RS02 · 4,5 rooms" readonly=""></label>
-    <label>Full name<input name="name" autocomplete="name" required=""></label>
-    <label>Email<input name="email" type="email" autocomplete="email" required=""></label>
-    <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-    <label>Purchase timeframe<select name="when"><option>Within 6 months</option><option>Within a year</option><option>Just exploring</option></select></label>
-    <label class="full">Message<textarea name="message"></textarea></label>
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <div class="send"><small>Your details are used only to answer this enquiry.</small><button class="btn" type="submit">I'm interested <svg class="arrow" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 6h9M13 6h8M16 1l5 5-5 5"></path></svg></button></div>
-  </form>
-</div>
-</section>
-<section class="apt" id="rs03"><div class="wrap">
-  <p class="cesure"><span>RS03 · Building A</span></p>
-  <div class="sheet">
-    <div>
-      <h2>RS03</h2>
-      <div class="sub">6,5 rooms</div>
-      <dl class="facts">
-        <div><dt>Gross floor area</dt><dd>283.56 m²</dd></div>
-        <div><dt>Balcony area</dt><dd>117.53 m²</dd></div>
-        <div class="w"><dt>Weighted floor area</dt><dd>342.33 m²</dd></div>
-      </dl>
-      <p class="price">Price on request</p>
-      <div class="thumbs"><figure><img src="assets/img/rs03-facade1.jpg" alt="" loading="lazy"><figcaption>Facade sud<br>Building A</figcaption></figure><figure><img src="assets/img/rs03-facade2.jpg" alt="" loading="lazy"><figcaption>Facade ouest<br>Building A</figcaption></figure><figure><img src="assets/img/rs03-key.jpg" alt="" loading="lazy"><figcaption>Level +3<br>Floor plan<br>Building A</figcaption></figure></div>
-    </div>
-    <div class="planbox">
-      
-      <img id="plan-rs03" src="assets/img/rs03-plan.webp" alt="Floor plan of RS03, Level +3" loading="lazy">
-      <div class="planmeta"><span id="lvl-rs03">Level +3 · Floor plan · Building A</span><span class="scale">0 — 5 m <i></i></span></div>
-    </div>
-  </div>
-</div>
-<div class="gal">
-  <div class="strip" id="strip-rs03"><figure><img src="assets/img/rs03-1.jpg" alt="RS03, render 1" loading="lazy"></figure><figure><img src="assets/img/rs03-2.jpg" alt="RS03, render 2" loading="lazy"></figure><figure><img src="assets/img/rs03-3.jpg" alt="RS03, render 3" loading="lazy"></figure></div>
-  <div class="wrap galnav"><span>RS03 · 3 images</span><span><button type="button" data-s="rs03" data-d="-1" aria-label="Previous image">‹</button> <button type="button" data-s="rs03" data-d="1" aria-label="Next image">›</button></span></div>
-</div>
-<div class="wrap enq">
-  <div>
-    <p class="cesure left caps"><span>Private enquiry</span></p>
-    <h3 style="margin-top:20px">I'm interested in RS03.</h3>
-    <p>Tell us how to reach you. A member of the sales team will contact you personally.</p>
-  </div>
-  <form data-apt="RS03" novalidate="">
-    <label class="full">Your residence<input name="residence" value="RS03 · 6,5 rooms" readonly=""></label>
-    <label>Full name<input name="name" autocomplete="name" required=""></label>
-    <label>Email<input name="email" type="email" autocomplete="email" required=""></label>
-    <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-    <label>Purchase timeframe<select name="when"><option>Within 6 months</option><option>Within a year</option><option>Just exploring</option></select></label>
-    <label class="full">Message<textarea name="message"></textarea></label>
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <div class="send"><small>Your details are used only to answer this enquiry.</small><button class="btn" type="submit">I'm interested <svg class="arrow" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 6h9M13 6h8M16 1l5 5-5 5"></path></svg></button></div>
-  </form>
-</div>
-</section>
-<section class="apt" id="rs04"><div class="wrap">
-  <p class="cesure"><span>RS04 · Building A</span></p>
-  <div class="sheet">
-    <div>
-      <h2>RS04</h2>
-      <div class="sub">6,5 rooms</div>
-      <dl class="facts">
-        <div><dt>Gross floor area</dt><dd>321.76 m²</dd></div>
-        <div><dt>Balcony area</dt><dd>74.62 m²</dd></div>
-        <div class="w"><dt>Weighted floor area</dt><dd>359.07 m²</dd></div>
-      </dl>
-      <p class="price">Price on request</p>
-      <div class="thumbs"><figure><img src="assets/img/rs04-facade1.jpg" alt="" loading="lazy"><figcaption>Facade sud<br>Building A</figcaption></figure><figure><img src="assets/img/rs04-facade2.jpg" alt="" loading="lazy"><figcaption>Facade ouest<br>Building A</figcaption></figure><figure><img src="assets/img/rs04-key.jpg" alt="" loading="lazy"><figcaption>Level +4<br>Floor plan<br>Building A</figcaption></figure></div>
-    </div>
-    <div class="planbox">
-      
-      <img id="plan-rs04" src="assets/img/rs04-plan.webp" alt="Floor plan of RS04, Level +4" loading="lazy">
-      <div class="planmeta"><span id="lvl-rs04">Level +4 · Floor plan · Building A</span><span class="scale">0 — 5 m <i></i></span></div>
-    </div>
-  </div>
-</div>
-<div class="gal">
-  <div class="strip" id="strip-rs04"><figure><img src="assets/img/rs04-1.jpg" alt="RS04, render 1" loading="lazy"></figure><figure><img src="assets/img/rs04-2.jpg" alt="RS04, render 2" loading="lazy"></figure><figure><img src="assets/img/rs04-3.jpg" alt="RS04, render 3" loading="lazy"></figure></div>
-  <div class="wrap galnav"><span>RS04 · 3 images</span><span><button type="button" data-s="rs04" data-d="-1" aria-label="Previous image">‹</button> <button type="button" data-s="rs04" data-d="1" aria-label="Next image">›</button></span></div>
-</div>
-<div class="wrap enq">
-  <div>
-    <p class="cesure left caps"><span>Private enquiry</span></p>
-    <h3 style="margin-top:20px">I'm interested in RS04.</h3>
-    <p>Tell us how to reach you. A member of the sales team will contact you personally.</p>
-  </div>
-  <form data-apt="RS04" novalidate="">
-    <label class="full">Your residence<input name="residence" value="RS04 · 6,5 rooms" readonly=""></label>
-    <label>Full name<input name="name" autocomplete="name" required=""></label>
-    <label>Email<input name="email" type="email" autocomplete="email" required=""></label>
-    <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-    <label>Purchase timeframe<select name="when"><option>Within 6 months</option><option>Within a year</option><option>Just exploring</option></select></label>
-    <label class="full">Message<textarea name="message"></textarea></label>
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <div class="send"><small>Your details are used only to answer this enquiry.</small><button class="btn" type="submit">I'm interested <svg class="arrow" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 6h9M13 6h8M16 1l5 5-5 5"></path></svg></button></div>
-  </form>
-</div>
-</section>
-
+  </section>
 </main>
 
 <footer id="contact"><div class="wrap">
@@ -369,39 +44,5 @@ footer h3{font-size:30px;margin-bottom:12px}
   <div><p><a href="tel:+41277205555">+41 27 720 55 55</a><br><a href="mailto:info@cp3.ch">info@cp3.ch</a></p></div>
 </div></footer>
 
-<script>
-{
-// Content is plain HTML above (editable in the Atelier). This script only adds behaviour.
-const TO='info@cp3.ch';
-const ENDPOINT=`https://formsubmit.co/ajax/${TO}`; // enquiries are emailed to CP Immobilier
-document.addEventListener('click',e=>{
-  const b=e.target.closest('.levels button');
-  if(b){document.getElementById('plan-'+b.dataset.apt).src=`assets/img/${b.dataset.plan}-plan.webp`;
-    document.getElementById('lvl-'+b.dataset.apt).textContent=b.dataset.caption;
-    b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));}
-  const g=e.target.closest('[data-s]');
-  if(g){const s=document.getElementById('strip-'+g.dataset.s);s.scrollBy({left:+g.dataset.d*s.querySelector('figure').offsetWidth,behavior:'smooth'});}
-});
-document.addEventListener('submit',async e=>{
-  e.preventDefault();const f=e.target;
-  if(f._honey.value)return;
-  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){(f.name.value.trim()?f.email:f.name).focus();return;}
-  const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.style.opacity=.6;
-  const d=Object.fromEntries(new FormData(f));
-  d._subject=`Website enquiry · ${f.dataset.apt} · Hôtel de la Poste Verbier`;d._template='table';d._replyto=d.email;delete d._honey;
-  try{
-    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||j.success===false||j.success==='false')throw 0;
-    f.innerHTML=`<div class="ok">Thank you. Your enquiry about ${f.dataset.apt} has been received.</div>`;
-  }catch(_){
-    btn.disabled=false;btn.style.opacity='';
-    let m=f.querySelector('.err');if(!m){m=document.createElement('p');m.className='err';f.append(m);}
-    m.innerHTML=`Your enquiry could not be sent. Please write to <a href="mailto:${TO}?subject=${encodeURIComponent('Enquiry '+f.dataset.apt)}">${TO}</a> or call +41 27 720 55 55.`;
-  }
-});
-}
-</script>
-
-
+<script src="assets/site.js"></script>
 </body></html>
