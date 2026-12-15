@@ -29,6 +29,9 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
+            # The action needs a folder path that ends with "/".
+            case "$D" in */) ;; *) D="$D/" ;; esac
+            echo "FTP_DIR=$D" >> "$GITHUB_ENV"
           fi
 
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -41,7 +44,7 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          server-dir: ${{ env.FTP_DIR }}
           protocol: ftps
           port: 21
           # The local CMS and repository files stay off the public site.
