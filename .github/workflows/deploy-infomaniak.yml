@@ -1,0 +1,58 @@
+# Publishes the site to the Infomaniak hosting of hoteldelaposteverbier.ch over FTPS.
+# Runs on every push to main, or by hand (Actions > Deploy to Infomaniak > Run workflow).
+# Needs four repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_SERVER_DIR.
+name: Deploy to Infomaniak
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: infomaniak
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that the FTP secrets are set
+        id: cfg
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+          D: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          if [ -z "$S" ] || [ -z "$U" ] || [ -z "$P" ] || [ -z "$D" ]; then
+            echo "::warning::FTP secrets missing (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_SERVER_DIR). Nothing deployed."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        if: steps.cfg.outputs.ok == 'true'
+
+      - name: Upload over FTPS (only changed files)
+        if: steps.cfg.outputs.ok == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@a51268f67f6605236975928ae28b0f7e9971d50a # v4.3.6
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          protocol: ftps
+          port: 21
+          # The local CMS and repository files stay off the public site.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            atelier/**
+            atelier.command
+            data/**
+            _config.yml
+            README.md
+            .nojekyll
+            **/.DS_Store
