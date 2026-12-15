@@ -37,3 +37,10 @@ It is excluded from the published site by `_config.yml`.
 4. Click a text, an image or a link to edit it, then **Enregistrer**. **Blocs** moves, duplicates or deletes
    sections; **Versions** restores an earlier state; **Photos** uploads images into `assets/media/`.
 5. Commit and push the changes (the edited `index.html` files and `assets/media/`).
+
+## Hosting on Infomaniak (hoteldelaposteverbier.ch)
+`.github/workflows/deploy-infomaniak.yml` uploads the site over FTPS on every push to `main`
+(only changed files; the Atelier, README and config files are left out). It can also be run by hand
+from Actions > Deploy to Infomaniak > Run workflow. Repository secrets it needs:
+`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR` (e.g. `/sites/hoteldelaposteverbier.ch/`).
+FormSubmit asks CP Immobilier to confirm once more the first time a form is sent from a new domain.
