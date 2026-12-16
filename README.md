@@ -16,7 +16,7 @@ Shared style and behaviour live in `assets/site.css` and `assets/site.js`; every
 Images and plans come from `HPV_Brochure_vente_RS_ANG_v4_double (2).pdf` (spreads, no reassembly), in `assets/img/`.
 "About the hotel" is hidden: it is commented out in the header of `index.html`.
 
-- **Reserved status** is hidden for now. To show it, add the class `res` to the apartment's card in `residences/index.html` and a
+- **Reserved**: RS01 and RS02 (card class `res` + tag in `residences/index.html`; their pages show a note instead of the form).
   `<span class="tag">Reserved</span>`, or just edit the wording in the Atelier.
 - **Font**: Jost (Google Fonts) stands in for the brochure's Brandon Grotesque.
 
