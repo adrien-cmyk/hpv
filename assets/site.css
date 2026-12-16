@@ -202,3 +202,8 @@ a.card:hover img,a.card:focus-visible img{transform:scale(1.04)}
 .card img{grid-area:1/1;min-height:0}
 .card .cart{position:static;grid-area:2/1}
 .card .ribbon{position:static;grid-area:1/1;place-self:center;height:auto;display:block;z-index:1}
+
+/* corner banner for reserved apartments */
+.col{overflow:hidden}
+.corner{position:absolute;top:30px;left:-58px;width:220px;transform:rotate(-45deg);background:#0d0b0a;color:#fff;text-align:center;font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:9px 0;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.price .tag{background:#0d0b0a;border-color:#0d0b0a;color:#fff;font-size:13px;font-weight:500;padding:8px 16px}
