@@ -16,7 +16,7 @@ Shared style and behaviour live in `assets/site.css` and `assets/site.js`; every
 Images and plans come from `HPV_Brochure_vente_RS_ANG_v4_double (2).pdf` (spreads, no reassembly), in `assets/img/`.
 "About the hotel" is hidden: it is commented out in the header of `index.html`.
 
-- **Reserved**: RS01 and RS04 (card class `res` + `<span class="corner">Reserved</span>` in `residences/index.html`; their pages show a note instead of the form).
+- **Reserved**: RS01 and RS03 (card class `res` + `<span class="corner">Reserved</span>` in `residences/index.html`; their pages show a note instead of the form).
 - **Font**: Jost (Google Fonts) stands in for the brochure's Brandon Grotesque.
 
 ## Enquiry form
